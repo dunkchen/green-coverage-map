@@ -1,0 +1,117 @@
+{
+  "package": "task-11852 · 绿地覆盖 · 青禾街区公园服务圈（视觉编程题 · 地图可视化 · 中等）",
+  "recordedAt": "2026-12-28 22:10 (UTC+8)",
+  "environment": {
+    "os": "Windows (原账户会话)",
+    "node": "v22.23.4",
+    "browser": "Microsoft Edge 159.0.4402.78 · headless new · 1440×1000 · deviceScaleFactor 1",
+    "fixtureGenerator": "Python 3.13.14（独立实现，见 SOURCES.md）"
+  },
+  "hashes": {
+    "inputs/map.js": "79483be9902590294a379c3dd1001d0effa2136269a079ec98dd02714ca8c91c",
+    "fixtures/expected.json": "0e70cbf50996815727be20f8c2bdd5bb00103fd2a10618928995eba40bb09761",
+    "reference/model.js": "69a4a2910b7fd3009ac1eb480366ac603ff73d9dba8c64738d7a7b4273ee1163",
+    "reference/view.js": "10f7cb4904037f4ff0c0509051de5841e9245bb33828c6819fc2d422b5d92f3a",
+    "reference/index.html": "80563fa5118fb8cf5d985bbca63cc3b51bdf5cd1ca0f9647de61ba8edc5bfd6a",
+    "reference/styles.css": "1bf648b0fca8db2e42afc49c0c33aa77c91591a241993e6e18b56fdf591a9b37",
+    "verify.cjs": "ca666699f0092f7098ac1dd09ed454cd20408773051f5bfb0d001a8ce309adc4"
+  },
+  "verify": {
+    "command": "node verify.cjs",
+    "exitCode": 0,
+    "fixtures": 9,
+    "sweepStates": 8931,
+    "comparisons": 8958,
+    "invariantChecks": 8940,
+    "pass": true,
+    "fixtureTotals": [
+      {
+        "name": "default-both",
+        "view": "both",
+        "once": 22,
+        "twice": 2,
+        "union": 24
+      },
+      {
+        "name": "default-p1",
+        "view": "p1",
+        "once": 13,
+        "twice": 0,
+        "union": 13
+      },
+      {
+        "name": "default-p2",
+        "view": "p2",
+        "once": 13,
+        "twice": 0,
+        "union": 13
+      },
+      {
+        "name": "shrink-23",
+        "view": "both",
+        "once": 18,
+        "twice": 0,
+        "union": 18
+      },
+      {
+        "name": "slide-23-24",
+        "view": "both",
+        "once": 20,
+        "twice": 1,
+        "union": 21
+      },
+      {
+        "name": "overlap-36",
+        "view": "both",
+        "once": 37,
+        "twice": 10,
+        "union": 47
+      },
+      {
+        "name": "zero-radius",
+        "view": "both",
+        "once": 2,
+        "twice": 0,
+        "union": 2
+      },
+      {
+        "name": "moved-p1-54-57",
+        "view": "both",
+        "once": 18,
+        "twice": 4,
+        "union": 22
+      },
+      {
+        "name": "asym-30-18",
+        "view": "both",
+        "once": 26,
+        "twice": 2,
+        "union": 28
+      }
+    ]
+  },
+  "tamper": {
+    "description": "复制 fixtures/expected.json，将 default-both 的 expected.once[0] 由 R04 改为 R99，再运行 node verify.cjs <副本>",
+    "command": "node verify.cjs tampered-expected.json",
+    "exitCode": 1,
+    "stderr": "MISMATCH default-both once[0]: got \"R04\" want \"R99\" (length got 22, want 22)",
+    "stdout": ""
+  },
+  "browser": {
+    "command": "node evidence/browser-check.mjs",
+    "file": "evidence/browser.json",
+    "pass": true,
+    "total": 11,
+    "passed": 11,
+    "pageTest": "RESULT 8/8 PASS"
+  },
+  "screenshots": [
+    "evidence/screenshots/screenshot-default.png",
+    "evidence/screenshots/screenshot-single-p1.png"
+  ],
+  "reproduce": [
+    "node verify.cjs",
+    "node evidence/browser-check.mjs",
+    "浏览器打开 reference/index.html#test"
+  ]
+}

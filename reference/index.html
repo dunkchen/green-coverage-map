@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青禾街区 · 公园服务圈覆盖图</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 26 26" width="26" height="26">
+          <circle cx="10" cy="11" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16.5" cy="15" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="11" r="1.7" fill="currentColor"/>
+          <circle cx="16.5" cy="15" r="1.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <div>
+        <p class="eyebrow">社区规划可视化 · 合成街区数据</p>
+        <h1>青禾街区 · 公园服务圈覆盖图</h1>
+      </div>
+    </div>
+    <ul class="pills" aria-label="作品属性">
+      <li>离线运行</li>
+      <li>原生 SVG</li>
+      <li>70 个居民网格</li>
+    </ul>
+  </header>
+
+  <main class="layout">
+    <section class="map-card" aria-label="街区地图">
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="切换视图">
+          <button type="button" data-view="p1" aria-pressed="false">梧桐公园</button>
+          <button type="button" data-view="p2" aria-pressed="false">槐荫公园</button>
+          <button type="button" data-view="both" aria-pressed="true">双园合并</button>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" id="play-expand" class="btn-play" aria-label="播放服务圈扩张演示">
+            <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 1.2v9.6L10.4 6z" fill="currentColor"/></svg>
+            <span>扩张演示</span>
+          </button>
+          <div class="zoom-group" role="group" aria-label="缩放与视图复位">
+            <button type="button" id="zoom-out" aria-label="缩小" title="缩小">−</button>
+            <button type="button" id="zoom-reset" title="回到 100% 视图">重置视图</button>
+            <button type="button" id="zoom-in" aria-label="放大" title="放大">+</button>
+          </div>
+          <span id="zoom-level" class="zoom-level" aria-live="polite">100%</span>
+        </div>
+      </div>
+
+      <div class="map-stage" id="map-stage">
+        <svg id="map" viewBox="0 0 120 90" role="img" aria-label="青禾街区公园服务圈覆盖地图" data-view="both"></svg>
+        <div id="tip" class="tip" role="status" hidden></div>
+      </div>
+      <p class="map-hint">拖动圆心或半径手柄 · 滚轮缩放 · 拖动底图平移 · 悬停网格看距离 · 点击网格固定详情</p>
+
+      <ul class="legend" aria-label="图例">
+        <li><i class="sw sw-none"></i>未覆盖</li>
+        <li><i class="sw sw-once"></i>单园覆盖</li>
+        <li><i class="sw sw-twice"></i>双园共享</li>
+        <li><i class="sw sw-ring p1"></i>梧桐服务圈</li>
+        <li><i class="sw sw-ring p2"></i>槐荫服务圈</li>
+      </ul>
+    </section>
+
+    <aside class="panel" aria-label="统计与明细">
+      <section class="stats" aria-label="覆盖统计">
+        <div class="stat stat-union">
+          <span class="stat-k">覆盖合计（并集）</span>
+          <span class="stat-v"><strong id="count-union">–</strong><em>格</em></span>
+          <span class="stat-note">两园去重后计入</span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">只被一处覆盖</span>
+          <span class="stat-v"><strong id="count-once">–</strong><em>格</em></span>
+        </div>
+        <div class="stat">
+          <span class="stat-k">同时被两处覆盖</span>
+          <span class="stat-v"><strong id="count-twice">–</strong><em>格</em></span>
+        </div>
+      </section>
+
+      <section class="list-block">
+        <h2>只被一处覆盖 <span class="hint">编号升序</span></h2>
+        <ol id="list-once" class="chips"></ol>
+      </section>
+
+      <section class="list-block">
+        <h2>同时被两处覆盖 <span class="hint">交叠只计一次</span></h2>
+        <ol id="list-twice" class="chips chips-twice"></ol>
+      </section>
+
+      <section class="parks" aria-label="公园参数">
+        <h2>公园参数 <span class="hint">拖手柄或滑块微调</span></h2>
+
+        <div class="park" data-park="p1">
+          <div class="park-head">
+            <span class="park-swatch p1"></span>
+            <strong>梧桐公园</strong>
+            <span class="park-cover">覆盖 <b id="park-count-p1">–</b> 格</span>
+          </div>
+          <div class="park-read">
+            <span>圆心 <b id="center-p1">–</b></span>
+            <span>半径 <b id="radius-p1">–</b> 单位 · <b id="radius-m-p1">–</b> 米</span>
+          </div>
+          <input id="slider-p1" class="slider" type="range" min="0" max="54" step="1" value="24"
+                 aria-label="梧桐公园服务半径（地图单位）">
+        </div>
+
+        <div class="park" data-park="p2">
+          <div class="park-head">
+            <span class="park-swatch p2"></span>
+            <strong>槐荫公园</strong>
+            <span class="park-cover">覆盖 <b id="park-count-p2">–</b> 格</span>
+          </div>
+          <div class="park-read">
+            <span>圆心 <b id="center-p2">–</b></span>
+            <span>半径 <b id="radius-p2">–</b> 单位 · <b id="radius-m-p2">–</b> 米</span>
+          </div>
+          <input id="slider-p2" class="slider" type="range" min="0" max="54" step="1" value="24"
+                 aria-label="槐荫公园服务半径（地图单位）">
+        </div>
+      </section>
+
+      <section class="detail" aria-label="网格详情">
+        <h2>网格详情</h2>
+        <p id="cell-detail">悬停网格查看距离，点击可把详情固定在这里。</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    合成示意数据，不含真实地理信息 · 1 地图单位 = 10 米，网格间距 120 米 · 覆盖口径：网格中心到公园圆心的距离 ≤ 半径（边界算入，交叠只计一次）
+  </footer>
+</div>
+<script src="../inputs/map.js"></script>
+<script src="model.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
